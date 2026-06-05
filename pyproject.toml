@@ -1,0 +1,22 @@
+[project]
+name = "fh6-dashboard"
+version = "0.1.0"
+description = "Web-based Forza Horizon 6 telemetry HUD"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "websockets>=12.0",
+    "pydantic>=2.5.0",
+    "click>=8.1.0",
+]
+
+[project.scripts]
+fh6-dashboard = "fh6_dashboard.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fh6_dashboard*"]

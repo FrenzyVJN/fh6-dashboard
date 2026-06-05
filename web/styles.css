@@ -1,0 +1,197 @@
+/* FH6 Dashboard — responsive 3-column → 1-column layout */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    background: #000;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    height: 100%;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    background: #0a0a0a;
+    border-bottom: 1px solid #222;
+    font-size: 0.85rem;
+    color: #aaa;
+    font-weight: 600;
+}
+.status { display: flex; align-items: center; gap: 0.5rem; }
+.meta   { display: flex; gap: 0.4rem; font-family: monospace; }
+.meta .sep { color: #444; }
+.dot {
+    display: inline-block;
+    width: 0.7rem; height: 0.7rem;
+    border-radius: 50%;
+    background: #555;
+}
+.dot-wait  { background: #ffaa00; animation: pulse 1s infinite; }
+.dot-live  { background: #51c651; }
+.dot-down  { background: #dd0000; }
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+
+/* ---------- 3-column grid ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 1.2rem;
+    padding: 1rem;
+    height: calc(100vh - 2.4rem);
+    overflow: hidden;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    overflow: hidden;
+}
+
+.col-center { align-items: center; justify-content: center; }
+
+.block { display: flex; flex-direction: column; gap: 0.4rem; }
+.block-small .small-value { font-size: clamp(1.2rem, 2.5vw, 1.6rem); color: #ffeb3b; }
+
+.label {
+    font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.value {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    color: #ffff00;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* ---------- tires ---------- */
+.tires {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+.tire-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 0.4rem;
+}
+.tire-bar {
+    width: 100%;
+    height: 5rem;
+    background: #1a1a1a;
+    border-radius: 0.3rem;
+    position: relative;
+    overflow: hidden;
+}
+.tire-fill {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0%;
+    background: var(--tire-color, #00d0ff);
+    transition: height 0.12s linear, background 0.2s linear;
+}
+.tire-label { font-size: 0.7rem; color: #888; font-weight: 800; }
+.tire-value {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--tire-color, #00d0ff);
+    font-weight: 800;
+    font-family: monospace;
+    transition: color 0.2s linear;
+}
+
+/* ---------- fuel bar ---------- */
+.fuel-bar {
+    width: 100%;
+    height: 1.2rem;
+    background: #1a1a1a;
+    border-radius: 0.3rem;
+    overflow: hidden;
+}
+.fuel-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff8800, #ffff00, #51c651);
+    transition: width 0.2s linear;
+}
+
+/* ---------- center column ---------- */
+.gear-block, .speed-block { text-align: center; }
+.gear {
+    font-size: clamp(5rem, 14vw, 9rem);
+    color: #ffff00;
+    font-weight: 900;
+    line-height: 0.9;
+    text-shadow: 0 0 12px rgba(255,255,0,0.25);
+}
+.speed {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    color: #ffff00;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255,255,0,0.2);
+}
+
+.tach-block { width: 100%; max-width: 36rem; }
+.tach { width: 100%; height: auto; display: block; }
+
+.pedals {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 30rem;
+}
+.pedal { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.pedal-bar {
+    width: 100%;
+    height: 0.7rem;
+    background: #1a1a1a;
+    border-radius: 0.2rem;
+    overflow: hidden;
+}
+.pedal-fill { height: 100%; width: 0%; transition: width 0.08s linear; }
+.throttle-fill { background: #51c651; }
+.brake-fill    { background: #dd0000; }
+.clutch-fill   { background: #ffaa00; }
+.pedal-label { font-size: 0.7rem; color: #888; font-weight: 800; }
+
+/* ---------- responsive: phone ---------- */
+@media (max-width: 720px) {
+    body { overflow-y: auto; }
+    .topbar { font-size: 0.75rem; padding: 0.3rem 0.7rem; }
+    .grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: calc(100vh - 2rem);
+        padding: 0.5rem;
+        gap: 0.8rem;
+    }
+    .col { gap: 0.8rem; }
+    .col-center { order: -1; }
+    .gear { font-size: clamp(4rem, 22vw, 7rem); }
+    .speed { font-size: clamp(2.5rem, 14vw, 4.5rem); }
+    .tach-block { max-width: 100%; }
+    .tires { grid-template-columns: 1fr 1fr; }
+    .tire-bar { height: 3.5rem; }
+    .pedals { max-width: 100%; }
+}
